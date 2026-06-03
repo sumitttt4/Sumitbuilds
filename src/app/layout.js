@@ -7,8 +7,30 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Sumit builds.",
-  description: "Modern full-viewport hero section built with Next.js, Tailwind CSS, and Framer Motion.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")
+  ),
+  title: "the designs i have made",
+  description: "Sumit - fedup studio",
+  openGraph: {
+    title: "the designs i have made",
+    description: "Sumit - fedup studio",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "the designs i have made - Sumit - fedup studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "the designs i have made",
+    description: "Sumit - fedup studio",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({ children }) {
